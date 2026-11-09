@@ -18,6 +18,7 @@
       cloudflared
       grim
       slurp
+      android-tools
       wl-clipboard
       signal-desktop
       zoom-us
