@@ -130,7 +130,7 @@
                 --hf-repo unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M
                 -ngl 999
                 --n-cpu-moe 35
-                --no-mmap
+                --load-mode none
                 --mlock
                 --cache-type-k q4_0
                 --cache-type-v q4_0
