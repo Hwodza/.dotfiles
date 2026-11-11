@@ -131,10 +131,11 @@
                 -ngl 999
                 --n-cpu-moe 35
                 --load-mode none
-                --mlock
+                --load-mode mlock
                 --cache-type-k q4_0
                 --cache-type-v q4_0
-                -c 131072
+                -c 65536
+                --no-mmproj
               '';
             };
           };
