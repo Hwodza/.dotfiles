@@ -8,7 +8,7 @@
       isNormalUser = true;
       description = "${config.preferences.user.name}'s account";
       home = config.preferences.user.homeDirectory;
-      extraGroups = ["wheel" "networkmanager" "adbusers"];
+      extraGroups = ["wheel" "networkmanager" "adbusers" "dialout"];
       shell = self.packages.${pkgs.stdenv.hostPlatform.system}.environment;
     };
   };
