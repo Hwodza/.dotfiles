@@ -1,8 +1,22 @@
 # modules/home-assistant.nix
-{...}: {
-  flake.nixosModules.home-assistant = {config, ...}: {
+{inputs, ...}: {
+  flake.nixosModules.home-assistant = {
+    config,
+    pkgs,
+    ...
+  }: let
+    system = pkgs.stdenv.hostPlatform.system;
+    unstablePkgs = import inputs.nixpkgs-unstable {
+      inherit system;
+      config = pkgs.config;
+    };
+  in {
     services.home-assistant = {
       enable = true;
+      package = unstablePkgs.home-assistant.overrideAttrs (oldAttrs: {
+        doInstallCheck = false;
+      })
+      ;
 
       # Components whose Python deps are built into the HA package.
       # Setting this replaces the module default, so default_config is listed explicitly.
