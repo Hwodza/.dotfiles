@@ -25,6 +25,7 @@
         "met"
         "mobile_app"
         "zha"
+        "kodi"
       ];
 
       config = {
