@@ -14,6 +14,8 @@
             "vaultwarden.odza.dev" = "http://127.0.0.1:8222";
             "microbin.odza.dev" = "http://127.0.0.1:8090";
             "home-assistant.odza.dev" = "http://127.0.0.1:8123";
+            "music-assistant.odza.dev" = "http://127.0.0.1:8095";
+            "sendspin.odza.dev" = "http://127.0.0.1:8927";
           };
         };
       };
