@@ -37,7 +37,7 @@
         LoadCredential = ["rclonepass:${config.sops.secrets."rclonePass".path}"];
         ExecStart = ''
           ${pkgs.bash}/bin/bash -c '${pkgs.rclone}/bin/rclone serve webdav ${dataDir}/ \
-            --addr 127.0.0.1:8081 \
+            --addr 127.0.0.1:8082 \
             --user supernote \
             --pass "$(cat ''${CREDENTIALS_DIRECTORY}/rclonepass)"'
         '';

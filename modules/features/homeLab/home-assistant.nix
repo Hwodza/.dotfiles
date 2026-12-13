@@ -11,12 +11,36 @@
       config = pkgs.config;
     };
   in {
+    services.matter-server = {
+      enable = true;
+      extraArgs = {
+        primary-interface = "enp4s0f4u2";
+      };
+    };
+
+    services.openthread-border-router = {
+      enable = true;
+      backboneInterfaces = ["enp4s0f4u2"];
+      radio = {
+        device = "/dev/serial/by-id/usb-SONOFF_SONOFF_Dongle_Plus_MG24_4a7e039a96a7f0118cd51979756bfb40-if00-port0";
+        baudRate = 115200;
+        flowControl = false;
+      };
+      rest = {
+        listenAddress = "127.0.0.1";
+        listenPort = 8081;
+      };
+    };
+
     services.music-assistant = {
       enable = true;
       openFirewall = true; # exists on unstable
       providers = ["spotify" "sendspin"];
       package = unstablePkgs.music-assistant;
     };
+
+    # Needed for spotify soloist because spotify likes to gatekeep their bullshit
+    programs.nix-ld.enable = true;
 
     systemd.services.music-assistant.environment = {
       MASS_APP_VAR_SPOTIFY_CLIENT_ID = "9d0e5c33f4aa4198942b992f238339c3";
@@ -40,6 +64,9 @@
         "ssdp"
         "media_source"
         "music_assistant"
+        "matter"
+        "thread"
+        "otbr"
       ];
 
       config = {
@@ -71,11 +98,16 @@
         "script ui" = "!include scripts.yaml";
       };
     };
-
+    services.avahi = {
+      enable = true;
+      allowInterfaces = ["enp4s0f4u2"];
+    };
     # Serial access for the Sonoff dongle (shows up as ttyUSB/ttyACM)
     users.users.hass.extraGroups = ["dialout"];
 
     networking.firewall.allowedTCPPorts = [8123 8095 8097 8927];
+    networking.firewall.interfaces."enp4s0f4u2".allowedUDPPorts = [5353];
+    networking.firewall.checkReversePath = "loose";
 
     # The !include targets must exist, owned by hass
     systemd.tmpfiles.rules = [
