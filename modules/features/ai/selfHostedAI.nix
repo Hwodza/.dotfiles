@@ -51,6 +51,7 @@
         enable = true;
         port = 8084;
         environment = {WEBUI_AUTH = "False";};
+        host = "0.0.0.0";
       };
       searx = {
         enable = true;
@@ -111,6 +112,7 @@
       llama-swap = {
         enable = true;
         package = pkgs.llama-swap; # or your custom-flags override, if you still need one
+        listenAddress = "0.0.0.0"; 
 
         settings = {
           healthCheckTimeout = 1800;
@@ -128,6 +130,21 @@
                 ${llama-cpp}/bin/llama-server
                 --port ''${PORT}
                 --hf-repo unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M
+                -ngl 999
+                --n-cpu-moe 35
+                --load-mode none
+                --load-mode mlock
+                --cache-type-k q4_0
+                --cache-type-v q4_0
+                -c 65536
+                --no-mmproj
+              '';
+            };
+            "qwen4-35b-a3b" = {
+              cmd = ''
+                ${llama-cpp}/bin/llama-server
+                --port ''${PORT}
+                --hf-repo unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
                 -ngl 999
                 --n-cpu-moe 35
                 --load-mode none
