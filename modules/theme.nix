@@ -118,6 +118,7 @@ in {
     ];
 
     stylix = {
+      targets.kmscon.enable = false;
       enable = true;
       polarity = "dark";
       base16Scheme = base16;
@@ -404,6 +405,8 @@ in {
       neovim.enable = lib.mkForce false;
       rofi.enable = lib.mkForce false;
       tmux.enable = lib.mkForce false;
+      wayprompt.enable = lib.mkForce false;
+      # kmscon.enable = lib.mkForce false;
     };
 
     home.packages = [
