@@ -91,25 +91,9 @@
     mode = "dark";
   };
 
-  noctaliaColors = {
-    mError = matugenDefault.colors.error;
-    mOnError = matugenDefault.colors.on_error;
-    mOnPrimary = matugenDefault.colors.on_primary;
-    mOnSecondary = matugenDefault.colors.on_secondary;
-    mOnSurface = matugenDefault.colors.on_surface;
-    mOnSurfaceVariant = matugenDefault.colors.on_surface_variant;
-    mOnTertiary = matugenDefault.colors.on_tertiary;
-    mOutline = matugenDefault.colors.outline;
-    mPrimary = matugenDefault.colors.primary;
-    mSecondary = matugenDefault.colors.secondary;
-    mShadow = matugenDefault.colors.shadow;
-    mSurface = matugenDefault.colors.surface;
-    mSurfaceVariant = matugenDefault.colors.surface_variant;
-    mTertiary = matugenDefault.colors.tertiary;
-  };
 in {
   flake.theme = {
-    inherit base16 matugenDefault noctaliaColors;
+    inherit base16 matugenDefault;
   };
 
   flake.nixosModules.theme = {pkgs, ...}: {

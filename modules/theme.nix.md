@@ -18,7 +18,6 @@ Dual-layer theme system: declarative base via Stylix + dynamic runtime via Matug
 |---|---|
 | `flake.theme.base16` | Base16 Tokyo Night Runtime palette (hardcoded hex values, no `#` prefix) — source of truth for the Nix-side default |
 | `flake.theme.matugenDefault` | Full Material You palette mapped from base16 — plain hex values, used as Stylix `fallback_color`, Matugen `fallback_color`, and `theme-reset` default |
-| `flake.theme.noctaliaColors` | Noctalia color role mapping (`mPrimary`, `mSurface`, etc.) — flat hex values, consumed by `wm/noctalia.nix` |
 | `flake.nixosModules.theme` | Imports Stylix, sets polarity to dark, base16 scheme, fonts (JetBrainsMono monospace, Ubuntu Sans serif/sansserif), font sizes |
 | `flake.homeModules.theme` — packages | `set-wallpaper` (awww + matugen), `theme-reset` (matugen color), `matugen`, `awww` |
 | `flake.homeModules.theme` — templates | 7 Matugen template files in `~/.config/matugen/templates/`, rendered to `~/.local/state/theme/current/` or app config dirs on every Matugen run |
@@ -56,7 +55,6 @@ All templates use Matugen's Go template syntax: `{{colors.<role>.default.hex_str
 
 | Consumer | What it reads |
 |---|---|
-| `modules/wm/noctalia.nix` | `self.theme.noctaliaColors` (passed to `noctia-shell` wrapper) |
 | `modules/features/desktop.nix` | Imports `nixosModules.theme` and `homeModules.theme` (for desktop hosts: `pc`, `framework`) |
 | `modules/kitty.nix` | `~/.local/state/theme/current/kitty.conf` via `include` |
 | `modules/wm/rofi.config.rasi` | `~/.local/state/theme/current/rofi.rasi` via `@import` |

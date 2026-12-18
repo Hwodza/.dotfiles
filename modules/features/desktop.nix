@@ -25,7 +25,7 @@
       kdePackages.dolphin
       google-chrome
       kdePackages.kio-extras
-      zotero
+      # zotero
       libreoffice
       tor-browser
       obsidian
@@ -38,10 +38,13 @@
       stirling-pdf-desktop
       thunderbird
       pomodoro-gtk
-      simple-mtpfs
       slack
       freecad
     ];
+
+    programs.noctalia = {
+      enable = true;
+    };
 
     services.udiskie = {
       enable = true;

@@ -10,7 +10,6 @@
   }: let
     hyprPath = "${config.home.homeDirectory}/.dotfiles/modules/wm/hypr";
     system = pkgs.stdenv.hostPlatform.system;
-    selfPkgs = self.packages.${system};
     hyprlandPkgs = import inputs.nixpkgs-hyprland {
       inherit system;
       config = pkgs.config;
@@ -24,7 +23,6 @@
     home.packages = with pkgs; [
       rofi
       unstablePkgs.nwg-displays
-      selfPkgs.myNoctalia
       jq
     ];
     home.file = {
