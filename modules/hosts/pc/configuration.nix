@@ -24,6 +24,7 @@
         self.nixosModules.ssh
         self.nixosModules.selfHostedAI
         self.nixosModules.virtualMachines
+        self.nixosModules.homeCompute1-cloudflare
       ];
       environment.systemPackages = [
         (pkgs.btop.override {cudaSupport = true;})

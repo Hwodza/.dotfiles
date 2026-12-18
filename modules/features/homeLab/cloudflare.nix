@@ -21,6 +21,22 @@
       };
     };
   };
+  flake.nixosModules.homeCompute1-cloudflare = {config, ...}: {
+    sops.secrets."cloudflareTunnelHomeCompute1" = {};
+    services.cloudflared = {
+      enable = true;
+      tunnels = {
+        "79bd22eb-935e-4e2b-96b4-57e24ca3cc5e" = {
+          credentialsFile = "${config.sops.secrets."cloudflareTunnelHomeCompute1".path}";
+          default = "http_status:404";
+          ingress = {
+            "homeCompute1.odza.dev" = "ssh://127.0.0.1:22";
+          };
+        };
+      };
+    };
+  };
+
   flake.nixosModules.tail-cloudflare = {config, ...}: {
     sops.secrets."cloudflareTunneltail" = {};
     services.cloudflared = {
