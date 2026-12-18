@@ -29,6 +29,7 @@
       environment.systemPackages = [
         (pkgs.btop.override {cudaSupport = true;})
       ];
+      environment.sessionVariables.LD_LIBRARY_PATH = "/run/opengl-driver/lib";
 
       # Bootloader.
       boot.loader.systemd-boot.enable = true;
